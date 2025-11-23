@@ -1,0 +1,10 @@
+     1  0100:                       ORG     100H
+     2  0100: 02 01 03              LJMP    START
+     3                  
+     4  0103: 75 90 FF  START:      MOV     P1,#11111111B   ; All OFF
+     5                  
+     6  0106: 63 90 A0  LOOP:       XRL     P1,#10100000B   ; Toggle P1.7 and P1.5
+     7  0109: 74 05                 MOV     A,#5
+     8  010B: 12 81 12              LCALL   DELAY_100MS
+     9  010E: 80 F6                 SJMP    LOOP
+    10  0110: 80 FE                 SJMP    $

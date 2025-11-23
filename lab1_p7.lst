@@ -1,0 +1,21 @@
+     1  0100:                       ORG     100H
+     2  0100: 02 01 03              LJMP    START
+     3                  
+     4  0103: D2 D4     START:      SETB    RS1
+     5  0105: D2 D3                 SETB    RS0          ; Select BANK3
+     6                  
+     7  0107: 78 00                 MOV     R0,#0
+     8  0109: 79 01                 MOV     R1,#1
+     9  010B: 7A 02                 MOV     R2,#2
+    10  010D: 7B 03                 MOV     R3,#3
+    11  010F: 7C 04                 MOV     R4,#4
+    12  0111: 7D 05                 MOV     R5,#5
+    13  0113: 7E 06                 MOV     R6,#6
+    14  0115: 7F 07                 MOV     R7,#7
+    15                  
+    16  0117: 12 81 0C              LCALL   LCD_CLR
+    17  011A: ED                    MOV     A,R5
+    18  011B: 12 81 04              LCALL   WRITE_HEX
+    19                  
+    20  011E: 80 FE                 SJMP    $
+    21                  

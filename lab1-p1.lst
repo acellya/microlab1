@@ -1,0 +1,5 @@
+     1  0100:                       ORG     100H
+     2  0100: 02 01 03              LJMP    START       ; Jump to START label
+     3                  
+     4  0103: C2 97     START:      CLR     P1.7        ; Diode ON
+     5  0105: 80 FE                 SJMP    $           ; Endless loop

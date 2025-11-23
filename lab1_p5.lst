@@ -1,0 +1,31 @@
+     1  0100:                       ORG     100H
+     2  0100: 02 01 03              LJMP    START
+     3                  
+     4  0103: 12 81 0C  START:      LCALL   LCD_CLR
+     5                  
+     6                  ; BANK0 (RS1=0, RS0=0)
+     7  0106: C2 D4                 CLR     RS1
+     8  0108: C2 D3                 CLR     RS0
+     9  010A: 74 00                 MOV     A,#0
+    10  010C: 12 81 04              LCALL   WRITE_HEX
+    11                  
+    12                  ; BANK1 (RS1=0, RS0=1)
+    13  010F: C2 D4                 CLR     RS1
+    14  0111: D2 D3                 SETB    RS0
+    15  0113: 74 01                 MOV     A,#1
+    16  0115: 12 81 04              LCALL   WRITE_HEX
+    17                  
+    18                  ; BANK2 (RS1=1, RS0=0)
+    19  0118: D2 D4                 SETB    RS1
+    20  011A: C2 D3                 CLR     RS0
+    21  011C: 74 02                 MOV     A,#2
+    22  011E: 12 81 04              LCALL   WRITE_HEX
+    23                  
+    24                  ; BANK3 (RS1=1, RS0=1)
+    25  0121: D2 D4                 SETB    RS1
+    26  0123: D2 D3                 SETB    RS0
+    27  0125: 74 03                 MOV     A,#3
+    28  0127: 12 81 04              LCALL   WRITE_HEX
+    29                  
+    30  012A: 80 FE                 SJMP    $
+    31                   

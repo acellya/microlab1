@@ -1,0 +1,9 @@
+     1  0100:                       ORG     100H
+     2  0100: 02 01 03              LJMP    START
+     3                  
+     4  0103: D2 97     START:      SETB    P1.7        ; Diode OFF (initial)
+     5  0105: B2 97     LOOP:       CPL     P1.7        ; Toggle diode
+     6  0107: 74 01                 MOV     A,#1        ; Delay count
+     7  0109: 12 81 12              LCALL   DELAY_100MS
+     8  010C: 80 F7                 SJMP    LOOP
+     9  010E: 80 FE                 SJMP    $

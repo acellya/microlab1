@@ -1,0 +1,18 @@
+     1  0100:                       ORG     100H
+     2  0100: 02 01 03              LJMP    START
+     3                  
+     4  0103: D2 97     START:      SETB    P1.7        ; LED OFF
+     5  0105: D2 95                 SETB    P1.5        ; BUZZER OFF
+     6                  
+     7  0107: C2 97     LOOP:       CLR     P1.7        ; LED ON
+     8  0109: D2 95                 SETB    P1.5        ; BUZZER OFF
+     9  010B: 74 05                 MOV     A,#5
+    10  010D: 12 81 12              LCALL   DELAY_100MS
+    11                  
+    12  0110: D2 97                 SETB    P1.7        ; LED OFF
+    13  0112: C2 95                 CLR     P1.5        ; BUZZER ON
+    14  0114: 74 05                 MOV     A,#5
+    15  0116: 12 81 12              LCALL   DELAY_100MS
+    16                  
+    17  0119: 80 EC                 SJMP    LOOP
+    18  011B: 80 FE                 SJMP    $
